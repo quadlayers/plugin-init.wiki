@@ -4,6 +4,33 @@ Los archivos PHP deben ir en la carpeta lib.<br>
 Los archivos de configuración para cada una de las herramientas que se usan en el proyecto están en la raíz del proyecto y tienen en el nombre, el nombre de la herramienta
 
 # Pasos para empezar el proyecto
+## Opción 1
+1. Hacer una copia de el proyecto que se quiera migrar y dejarlo en una carpeta aparte.
+1. Borrar todos los archivos y carpetas del proyecto que se quiera migrar.
+1. Copiar todos los archivos de plugin-init al proyecto.
+1. Comenzar a mover los archivos de la copia al proyecto:
+    1. Archivos JavaScript a la carpeta _packages_.
+    1. Archivos PHP a la carpeta lib (previamente eliminar los archivos existentes).
+    1. Mover el archivo con el nombre del plugin a la raíz y darle el formato y estilo de plugin-init.php (Load composer autoload, Load vendor_packages packages, Load plugin classes).
+    1. El primer archivo que se invoca desde el archivo raíz al que está en la carpeta lib debe llamarse class-plugin y la clase se debe llamar Plugin, no el nombre del plugin abreviado.
+    1. Eliminar plugin-init.php
+    1. Cambiar las ocurrencias:
+        1. Reemplazar plugin-init por text-domain del plugin
+        1. Reemplazar Plugin Init por nombre del plugin
+    1. Mover los archivos de la copia al proyecto de la carpeta languages.
+1. Cambiar los nombres de los archivos PHP a classmap (class-plugin.php) y que coincidan con el nombre de la clase.
+1. Implementar librerías de composer
+    1. Crear carpeta vendor_packages con todos los archivos de instanciación y sus configs
+    1. Implementar widget news
+    1. Implementar suggestions
+        1. Cambiar la url del menú al nuevo suggestions ( admin_url( 'admin.php?page=wc-settings_suggestions' ) )
+    1. Implementar i18n map
+    1. Implementar plugin table links
+    1. Implementar promote
+
+
+
+## Opción 2
 1. Reemplazar plugin-init por text-domain del plugin
 1. Reemplazar Plugin Init por nombre del plugin
 1. Reemplazar el namespace PluginInit en composer.json *Este namespace no existe si se utiliza classmap
