@@ -175,8 +175,8 @@ Luego hay muchos comandos que no hace falta detallar, su nombre dice que es lo q
     * Corre el comando `npm run test`.
     * Ejecuta los test de phpunit.
 Una vez se termina de programar estos son los pasos para hacer el commit y hacer un push en la rama de desarrollo:
-
-* `git commit -am ”Mensaje del commit”`: Esto hace el commit agregando los cambios a staged (no hace falta correr git add -A previamente). 
+* `git add -A`: Agregar cambios a staged.
+* `git commit -am ”Mensaje del commit”`: Esto hace el commit agregando los cambios a staged si quedó alguno. 
 * Se puede deshacer el último commit con: `git reset HEAD~`
 * Luego para hacer el push:  `git push -u origin nombreBranch` (la -u es para que si la branch está solo en local se copie al remoto).
 
