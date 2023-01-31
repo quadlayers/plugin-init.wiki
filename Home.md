@@ -79,11 +79,31 @@ Aquí se deben almacenar todos los archivos PHP del plugin.
 Aquí se deben almacenar todos los archivos JavaScript del plugin.
 
 # Empezar a programar (comandos)
-Classmap en el autoload de composer.<br>
-[PHP Coding Standards | Coding Standards Handbook | WordPress Developer Resources](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#:~:text=Top%20%E2%86%91-,Naming%20Conventions,be%20unambiguous%20and%20self%2Ddocumenting.)<br>
+## Autoload y convenciones
+**Classmap** en el autoload de composer. Mas info:<br>
+[PHP Coding Standards | WordPress](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#:~:text=Top%20%E2%86%91-,Naming%20Conventions,be%20unambiguous%20and%20self%2Ddocumenting.)<br>
 [WordPress Plugin i18n, Webpack, and Composer](https://developer.wordpress.com/2022/01/06/wordpress-plugin-i18n-webpack-and-composer/).<br>
 [Jetpack-composer](https://packagist.org/packages/automattic/jetpack-composer-plugin)<br>
-Para ejecutar prettier en todo el proyecto: `npx prettier -w .` El `.` significa que lo ejecuta en todo el proyecto, pero como hay un archivo que se llama _.prettierignore_ donde están los archivos y carpetas donde nunca debe ejecutarse, se va a ejecutar en las demás carpetas y archivos.<br>
+
+### El archivo inicial del plugin debe tener las siguientes características:
+1. Comentario con información para WordPress.
+1. `if ( ! defined( 'ABSPATH' ) ) { die( '-1' ); }`
+1. Definicion de constantes globales
+1. `require_once __DIR__ . '/vendor/autoload.php';`
+1. Cargar las librerías de la carpeta vendor_packages.
+1. `require_once __DIR__ . '/lib/class-plugin.php';`: Primer archivo del plugin, la clase se debe llamar Plugin.
+
+### Nombres de archivos: 
+1. Si es una clase: class-nombre-clase.php y la clase debe estar en snake_case con CamelCase: Nombre_Clase.
+1. Si no contiene una clase no hay convención: nombre.php
+
+### Instanciación de clases: 
+Las clases no deben instanciarse en el mismo archivo en el que se definen. solo la clase inicial Plugin, las demás deben llamarse e instanciarse con new en el lugar en el que se necesita.<br>**Recomendación:** Validar que los namespace de las clases estén bien nombradas para que pueda funcionar bien.
+
+### Prettier
+Para **ejecutar prettier en todo el proyecto**: `npx prettier -w .` El `.` significa que lo ejecuta en todo el proyecto, pero como hay un archivo que se llama _.prettierignore_ donde están los archivos y carpetas donde nunca debe ejecutarse, se va a ejecutar en las demás carpetas y archivos.<br>
+
+## Comandos
 Los sub-comandos se pueden ejecutar sin ejecutar el comando general.
 
 ## Comandos básicos (`npm run ……`)
