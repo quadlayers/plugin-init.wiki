@@ -114,6 +114,7 @@ Los sub-comandos se pueden ejecutar sin ejecutar el comando general.
     * `start:js`: Elimina la carpeta build si existe y ejecuta wp-scripts start.
     * `start:php`: Instala las dependencias de composer y crea el autoload para desarrollo.
 * `phpcs:report:csv` / `phpcs:report:txt`: Crea el reporte de phpcs según el formato especificado.
+* `php ./vendor/bin/phpcbf ./lib`: para solucionar los problemas marcados con una x en el reporte de los archivos PHP que están en la carpeta lib.
 
 ## Construyendo el plugin
 * `build`: ejecuta los sub-comandos:
